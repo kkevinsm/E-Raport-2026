@@ -4,15 +4,16 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class MajorSeeder extends Seeder
 {
     public function run()
     {
         // Kosongkan tabel terlebih dahulu agar tidak ada duplikat
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         DB::table('majors')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         // Masukkan 4 Jurusan Baku secara berurutan
         DB::table('majors')->insert([
