@@ -13,60 +13,86 @@
             } catch (e) {}
         })();
     </script>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-square.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        .login-left {
-            background-image: url("{{ asset('images/sekolah.png') }}");
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("{{ asset('images/landing-bg.png') }}");
             background-size: cover;
             background-position: center;
-            min-height: 100vh;
-        }
-        
-        .login-right {
-            min-height: 100vh;
-            background-color: #f8f9fa;
+            background-repeat: no-repeat;
             position: relative;
         }
 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.35) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .login-card-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 410px;
+        }
+
+        .login-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
         .login-theme-toggle {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
+            position: fixed;
+            top: 1.25rem;
+            right: 1.25rem;
             z-index: 10;
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(0, 0, 0, 0.12);
-            background-color: rgba(255, 255, 255, 0.85);
-            color: #212529;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background-color: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+
+        .login-theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.3);
         }
 
         [data-bs-theme="dark"] {
             color-scheme: dark;
         }
-        [data-bs-theme="dark"] .login-right {
-            background-color: #0f131a;
+        [data-bs-theme="dark"] body::before {
+            background: rgba(0, 0, 0, 0.52);
         }
-        [data-bs-theme="dark"] .login-theme-toggle {
-            border-color: rgba(255, 255, 255, 0.16);
-            background-color: rgba(22, 27, 34, 0.85);
-            color: #f0f6fc;
-        }
-        [data-bs-theme="dark"] .card {
+        [data-bs-theme="dark"] .login-card {
             background-color: #161b22 !important;
             color: #e6edf3;
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
         }
         [data-bs-theme="dark"] .text-dark {
             color: #f0f6fc !important;
         }
         [data-bs-theme="dark"] .text-secondary,
         [data-bs-theme="dark"] .text-muted {
-            color: #9ba6b2 !important;
+            color: #adbac7 !important;
         }
         [data-bs-theme="dark"] .form-control,
         [data-bs-theme="dark"] .form-control.bg-light {
@@ -74,83 +100,51 @@
             color: #e6edf3 !important;
             border-color: rgba(255, 255, 255, 0.15) !important;
         }
-
-        @media (max-width: 991px) {
-            .login-right {
-                background-image: url("{{ asset('images/landing-bg.png') }}");
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                position: relative;
-            }
-            .login-right::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: rgba(0, 0, 0, 0.15);
-                z-index: 1;
-            }
-            .login-right > * {
-                position: relative;
-                z-index: 2;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <div class="container-fluid p-0">
-        <div class="row g-0">
-            
-            <div class="col-lg-8 d-none d-lg-block login-left">
-            </div>
+    <button type="button" id="loginThemeToggle" class="login-theme-toggle" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
+        <i class="bi bi-moon-stars-fill" id="loginThemeIcon"></i>
+    </button>
 
-            <div class="col-lg-4 d-flex align-items-center justify-content-center login-right px-4">
-                <button type="button" id="loginThemeToggle" class="login-theme-toggle" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
-                    <i class="bi bi-moon-stars-fill" id="loginThemeIcon"></i>
-                </button>
-                
-                <div class="card shadow-lg border-0" style="width: 100%; max-width: 400px; border-radius: 15px;">
-                    <div class="card-body p-4">
-                        
-                        <div class="text-center mb-4">
-                            <h4 class="fw-bold text-dark mb-1">Login E-Raport</h4>
-                            <p class="text-muted small mb-0">Selamat datang, silakan masuk ke akun Anda.</p>
-                        </div>
+    <div class="login-card-wrapper">
+        <div class="card login-card">
+            <div class="card-body p-4 p-sm-5">
 
-                        @if($errors->any())
-                            <div class="alert alert-danger p-2 mb-4 text-center">
-                                <small>{{ $errors->first() }}</small>
-                            </div>
-                        @endif
+                <div class="text-center mb-4">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo E-Raport" height="38" class="mb-3">
+                    <h4 class="fw-bold text-dark mb-1">Login E-Raport</h4>
+                    <p class="text-muted small mb-0">Selamat datang, silakan masuk ke akun Anda.</p>
+                </div>
 
-                        <form action="{{ route('login.post') }}" method="POST">
-                            @csrf
-                            
-                            <div class="mb-3">
-                                <label class="form-label fw-bold text-secondary small mb-1">NBM / NIS</label>
-                                <input type="text" name="username" class="form-control bg-light" placeholder="Masukkan NBM / NIS" required autofocus>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <label class="form-label fw-bold text-secondary small mb-1">Password</label>
-                                <input type="password" name="password" class="form-control bg-light" placeholder="Masukkan Password" required>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm py-2" style="border-radius: 8px;">
-                                Login
-                            </button>
-                            
-                        </form>
-                        
-                        <div class="text-center mt-4">
-                            <small class="text-muted" style="font-size: 0.75rem;">&copy; {{ date('Y') }} Sistem Informasi Akademik Sekolah</small>
-                        </div>
-
+                @if($errors->any())
+                    <div class="alert alert-danger p-2 mb-4 text-center">
+                        <small>{{ $errors->first() }}</small>
                     </div>
+                @endif
+
+                <form action="{{ route('login.post') }}" method="POST">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small mb-1">NBM / NIS</label>
+                        <input type="text" name="username" class="form-control bg-light" placeholder="Masukkan NBM / NIS" required autofocus>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary small mb-1">Password</label>
+                        <input type="password" name="password" class="form-control bg-light" placeholder="Masukkan Password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm py-2" style="background-color: #1b68cf; border-color: #1b68cf; border-radius: 10px;">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4">
+                    <small class="text-muted" style="font-size: 0.75rem;">&copy; {{ date('Y') }} Sistem Informasi Akademik Sekolah</small>
                 </div>
 
             </div>
