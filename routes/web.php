@@ -17,6 +17,9 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
+Route::get('/web-settings', function () {
+    return view('web-settings');
+})->name('web.settings')->middleware('auth');
 
 // ==========================================
 // RUTE KHUSUS ADMIN

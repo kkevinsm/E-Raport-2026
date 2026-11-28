@@ -53,29 +53,6 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
         }
 
-        .login-theme-toggle {
-            position: fixed;
-            top: 1.25rem;
-            right: 1.25rem;
-            z-index: 10;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background-color: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #ffffff;
-            transition: background-color 0.2s ease;
-        }
-
-        .login-theme-toggle:hover {
-            background-color: rgba(255, 255, 255, 0.3);
-        }
-
         [data-bs-theme="dark"] {
             color-scheme: dark;
         }
@@ -103,10 +80,6 @@
     </style>
 </head>
 <body>
-
-    <button type="button" id="loginThemeToggle" class="login-theme-toggle" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
-        <i class="bi bi-moon-stars-fill" id="loginThemeIcon"></i>
-    </button>
 
     <div class="login-card-wrapper">
         <div class="card login-card">
@@ -150,29 +123,5 @@
             </div>
         </div>
     </div>
-
-    <script>
-        (function () {
-            var btn = document.getElementById('loginThemeToggle');
-            var icon = document.getElementById('loginThemeIcon');
-            if (!btn || !icon) return;
-
-            function syncIcon(theme) {
-                icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
-            }
-
-            syncIcon(document.documentElement.getAttribute('data-bs-theme') || 'light');
-
-            btn.addEventListener('click', function () {
-                var current = document.documentElement.getAttribute('data-bs-theme') || 'light';
-                var next = current === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-bs-theme', next);
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (e) {}
-                syncIcon(next);
-            });
-        })();
-    </script>
 </body>
 </html>

@@ -277,15 +277,6 @@
                 </li>
                 <li><hr class="dropdown-divider my-2"></li>
                 <li>
-                    <button type="button" id="themeToggleBtn" class="dropdown-item d-flex align-items-center justify-content-between text-dark py-2 mb-1" style="border-radius: 6px;">
-                        <span class="d-flex align-items-center gap-2">
-                            <i class="bi bi-moon-stars-fill fs-5 text-secondary" id="themeToggleIcon"></i>
-                            <span class="fw-medium">Dark Mode</span>
-                        </span>
-                        <span class="badge rounded-pill bg-secondary-subtle text-body-secondary" id="themeToggleState">Off</span>
-                    </button>
-                </li>
-                <li>
                     <button class="dropdown-item d-flex align-items-center text-dark py-2 gap-2 mb-1" style="border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
                         <i class="bi bi-gear fs-5 text-secondary"></i>
                         <span class="fw-medium">Account Settings</span>
@@ -339,6 +330,10 @@
                             <span>Profil Saya</span>
                         </a>
                     @endif
+                    <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
+                        <i class="bi bi-gear-fill"></i>
+                        <span>Web Settings</span>
+                    </a>
                 </div>
             </div>
         @endif
@@ -405,6 +400,10 @@
                     <span>Profil Saya</span>
                 </a>
             @endif
+            <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
+                <i class="bi bi-gear-fill"></i>
+                <span>Web Settings</span>
+            </a>
         </div>
     </div>
 </div>
@@ -454,44 +453,6 @@
         </div>
     </div>
 </div>
-
-<script>
-    (function () {
-        var btn = document.getElementById('themeToggleBtn');
-        var icon = document.getElementById('themeToggleIcon');
-        var state = document.getElementById('themeToggleState');
-        if (!btn || !icon) return;
-
-        function syncUI(theme) {
-            if (theme === 'dark') {
-                icon.className = 'bi bi-sun-fill fs-5 text-warning';
-                if (state) {
-                    state.textContent = 'On';
-                    state.className = 'badge rounded-pill text-bg-primary';
-                }
-            } else {
-                icon.className = 'bi bi-moon-stars-fill fs-5 text-secondary';
-                if (state) {
-                    state.textContent = 'Off';
-                    state.className = 'badge rounded-pill bg-secondary-subtle text-body-secondary';
-                }
-            }
-        }
-
-        syncUI(document.documentElement.getAttribute('data-bs-theme') || 'light');
-
-        btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            var current = document.documentElement.getAttribute('data-bs-theme') || 'light';
-            var next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-bs-theme', next);
-            try {
-                localStorage.setItem('theme', next);
-            } catch (err) {}
-            syncUI(next);
-        });
-    })();
-</script>
 
 @stack('scripts')
 
