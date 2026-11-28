@@ -160,9 +160,16 @@
     [data-bs-theme="dark"] .text-dark:not(.badge) {
         color: #f0f6fc !important;
     }
+    [data-bs-theme="dark"] [style*="color: #0b2545"] {
+        color: #f0f6fc !important;
+    }
+    [data-bs-theme="dark"] [style*="color: #1b68cf"]:not(.btn),
+    [data-bs-theme="dark"] .text-primary {
+        color: #79c0ff !important;
+    }
     [data-bs-theme="dark"] .text-secondary,
     [data-bs-theme="dark"] .text-muted {
-        color: #9ba6b2 !important;
+        color: #adbac7 !important;
     }
     [data-bs-theme="dark"] .sidebar-link {
         color: #b1bac4;
@@ -209,8 +216,26 @@
     [data-bs-theme="dark"] .form-control::placeholder {
         color: #6e7681;
     }
+    [data-bs-theme="dark"] .dropdown-item {
+        color: #e6edf3;
+    }
     [data-bs-theme="dark"] .dropdown-item:hover {
         background-color: rgba(255, 255, 255, 0.08);
+    }
+    [data-bs-theme="dark"] .dataTables_wrapper .dataTables_info,
+    [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length,
+    [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter {
+        color: #adbac7;
+    }
+    [data-bs-theme="dark"] .page-link {
+        background-color: #1c222b;
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #e6edf3;
+    }
+    [data-bs-theme="dark"] .page-item.active .page-link {
+        background-color: #1b68cf;
+        border-color: #1b68cf;
+        color: #ffffff;
     }
     [data-bs-theme="dark"] .border,
     [data-bs-theme="dark"] .border-bottom,
@@ -231,12 +256,8 @@
         <a class="navbar-brand ms-1 ms-lg-4" href="{{ url('/') }}">
             <img src="{{ asset('images/logo.png') }}" alt="Logo E-Raport" height="42" class="d-inline-block align-text-top">
         </a>
-        <div class="d-flex align-items-center gap-2 ms-auto me-2 me-lg-4">
-            <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
-                <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
-            </button>
-            <div class="dropdown">
-                <button class="btn btn-link text-decoration-none d-flex align-items-center text-dark fw-semibold p-0 border-0" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="dropdown ms-auto me-2 me-lg-4">
+            <button class="btn btn-link text-decoration-none d-flex align-items-center text-dark fw-semibold p-0 border-0" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="me-2 d-none d-sm-inline">Halo, {{ Auth::user()->name }}</span>
                 <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; font-size: 1.1rem; background-color: #1b68cf !important;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
@@ -256,6 +277,15 @@
                 </li>
                 <li><hr class="dropdown-divider my-2"></li>
                 <li>
+                    <button type="button" id="themeToggleBtn" class="dropdown-item d-flex align-items-center justify-content-between text-dark py-2 mb-1" style="border-radius: 6px;">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-moon-stars-fill fs-5 text-secondary" id="themeToggleIcon"></i>
+                            <span class="fw-medium">Dark Mode</span>
+                        </span>
+                        <span class="badge rounded-pill bg-secondary-subtle text-body-secondary" id="themeToggleState">Off</span>
+                    </button>
+                </li>
+                <li>
                     <button class="dropdown-item d-flex align-items-center text-dark py-2 gap-2 mb-1" style="border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
                         <i class="bi bi-gear fs-5 text-secondary"></i>
                         <span class="fw-medium">Account Settings</span>
@@ -271,7 +301,6 @@
                     </form>
                 </li>
             </ul>
-            </div>
         </div>
     </div>
 </nav>
@@ -430,28 +459,36 @@
     (function () {
         var btn = document.getElementById('themeToggleBtn');
         var icon = document.getElementById('themeToggleIcon');
+        var state = document.getElementById('themeToggleState');
         if (!btn || !icon) return;
 
-        function syncIcon(theme) {
+        function syncUI(theme) {
             if (theme === 'dark') {
-                icon.className = 'bi bi-sun-fill';
-                btn.setAttribute('title', 'Beralih ke Light Mode');
+                icon.className = 'bi bi-sun-fill fs-5 text-warning';
+                if (state) {
+                    state.textContent = 'On';
+                    state.className = 'badge rounded-pill text-bg-primary';
+                }
             } else {
-                icon.className = 'bi bi-moon-stars-fill';
-                btn.setAttribute('title', 'Beralih ke Dark Mode');
+                icon.className = 'bi bi-moon-stars-fill fs-5 text-secondary';
+                if (state) {
+                    state.textContent = 'Off';
+                    state.className = 'badge rounded-pill bg-secondary-subtle text-body-secondary';
+                }
             }
         }
 
-        syncIcon(document.documentElement.getAttribute('data-bs-theme') || 'light');
+        syncUI(document.documentElement.getAttribute('data-bs-theme') || 'light');
 
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
             var current = document.documentElement.getAttribute('data-bs-theme') || 'light';
             var next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', next);
             try {
                 localStorage.setItem('theme', next);
-            } catch (e) {}
-            syncIcon(next);
+            } catch (err) {}
+            syncUI(next);
         });
     })();
 </script>
