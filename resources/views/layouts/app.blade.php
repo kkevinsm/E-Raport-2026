@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Raport Dashboard</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-square.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -79,11 +88,140 @@
     .sidebar-link.active i {
         color: #1b68cf !important;
     }
+
+    /* Navbar glass surface */
+    .app-navbar {
+        background-color: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        position: relative;
+        z-index: 1050;
+    }
+
+    .theme-toggle-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        background-color: rgba(0, 0, 0, 0.04);
+        color: #212529;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle-btn:hover {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    /* Dark Mode Overrides (Bootstrap 5.3 data-bs-theme="dark") */
+    [data-bs-theme="dark"] {
+        color-scheme: dark;
+    }
+    [data-bs-theme="dark"] body,
+    [data-bs-theme="dark"] body.bg-light {
+        background-color: #0f131a !important;
+        color: #e6edf3;
+    }
+    [data-bs-theme="dark"] .app-navbar {
+        background-color: rgba(22, 27, 34, 0.85) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-bs-theme="dark"] .theme-toggle-btn {
+        border-color: rgba(255, 255, 255, 0.14);
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #f0f6fc;
+    }
+    [data-bs-theme="dark"] .theme-toggle-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-bs-theme="dark"] .card,
+    [data-bs-theme="dark"] .modal-content,
+    [data-bs-theme="dark"] .dropdown-menu,
+    [data-bs-theme="dark"] .offcanvas {
+        background-color: #161b22 !important;
+        color: #e6edf3;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-bs-theme="dark"] .card-header,
+    [data-bs-theme="dark"] .bg-white {
+        background-color: #1c222b !important;
+        color: #e6edf3 !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-bs-theme="dark"] .bg-light,
+    [data-bs-theme="dark"] [style*="background: #f8f9fa"],
+    [data-bs-theme="dark"] [style*="background-color: #f8f9fa"] {
+        background-color: #1f2630 !important;
+        color: #e6edf3 !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+    [data-bs-theme="dark"] .text-dark:not(.badge) {
+        color: #f0f6fc !important;
+    }
+    [data-bs-theme="dark"] .text-secondary,
+    [data-bs-theme="dark"] .text-muted {
+        color: #9ba6b2 !important;
+    }
+    [data-bs-theme="dark"] .sidebar-link {
+        color: #b1bac4;
+    }
+    [data-bs-theme="dark"] .sidebar-link i {
+        color: #8b949e;
+    }
+    [data-bs-theme="dark"] .sidebar-link:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #f0f6fc;
+    }
+    [data-bs-theme="dark"] .sidebar-link:hover i {
+        color: #f0f6fc;
+    }
+    [data-bs-theme="dark"] .sidebar-link.active {
+        background-color: rgba(56, 139, 253, 0.18) !important;
+        color: #79c0ff !important;
+    }
+    [data-bs-theme="dark"] .sidebar-link.active i {
+        color: #79c0ff !important;
+    }
+    [data-bs-theme="dark"] .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: #e6edf3;
+        --bs-table-border-color: rgba(255, 255, 255, 0.08);
+        --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+        --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    }
+    [data-bs-theme="dark"] table.dataTable.no-footer {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    [data-bs-theme="dark"] .table-light,
+    [data-bs-theme="dark"] thead.table-light th {
+        background-color: #1f2630 !important;
+        color: #e6edf3 !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-bs-theme="dark"] .form-control,
+    [data-bs-theme="dark"] .form-select {
+        background-color: #0d1117 !important;
+        color: #e6edf3 !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+    [data-bs-theme="dark"] .form-control::placeholder {
+        color: #6e7681;
+    }
+    [data-bs-theme="dark"] .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+    [data-bs-theme="dark"] .border,
+    [data-bs-theme="dark"] .border-bottom,
+    [data-bs-theme="dark"] .border-top {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
     </style>
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-light" style="background-color: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 0, 0, 0.08); position: relative; z-index: 1050;">
+<nav class="navbar navbar-expand-lg app-navbar">
     <div class="container-fluid">
         @if(Auth::user()->role !== 'guru')
             <button class="btn btn-link text-dark d-lg-none me-2 p-0 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
@@ -93,8 +231,12 @@
         <a class="navbar-brand ms-1 ms-lg-4" href="{{ url('/') }}">
             <img src="{{ asset('images/logo.png') }}" alt="Logo E-Raport" height="42" class="d-inline-block align-text-top">
         </a>
-        <div class="dropdown ms-auto me-2 me-lg-4">
-            <button class="btn btn-link text-decoration-none d-flex align-items-center text-dark fw-semibold p-0 border-0" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="d-flex align-items-center gap-2 ms-auto me-2 me-lg-4">
+            <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Ganti tema gelap/terang" title="Ganti tema gelap/terang">
+                <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+            </button>
+            <div class="dropdown">
+                <button class="btn btn-link text-decoration-none d-flex align-items-center text-dark fw-semibold p-0 border-0" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <span class="me-2 d-none d-sm-inline">Halo, {{ Auth::user()->name }}</span>
                 <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; font-size: 1.1rem; background-color: #1b68cf !important;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
@@ -129,6 +271,7 @@
                     </form>
                 </li>
             </ul>
+            </div>
         </div>
     </div>
 </nav>
@@ -282,6 +425,36 @@
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var btn = document.getElementById('themeToggleBtn');
+        var icon = document.getElementById('themeToggleIcon');
+        if (!btn || !icon) return;
+
+        function syncIcon(theme) {
+            if (theme === 'dark') {
+                icon.className = 'bi bi-sun-fill';
+                btn.setAttribute('title', 'Beralih ke Light Mode');
+            } else {
+                icon.className = 'bi bi-moon-stars-fill';
+                btn.setAttribute('title', 'Beralih ke Dark Mode');
+            }
+        }
+
+        syncIcon(document.documentElement.getAttribute('data-bs-theme') || 'light');
+
+        btn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-bs-theme') || 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', next);
+            try {
+                localStorage.setItem('theme', next);
+            } catch (e) {}
+            syncIcon(next);
+        });
+    })();
+</script>
 
 @stack('scripts')
 
