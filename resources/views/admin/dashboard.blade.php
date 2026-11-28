@@ -8,7 +8,7 @@
             @foreach(['10', '11', '12'] as $class)
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header bg-white fw-bold text-center">Kelas {{ $class }}</div>
+                    <div class="card-header bg-white fw-bold text-center">{{ __('Kelas') }} {{ $class }}</div>
                     <div class="card-body d-flex align-items-center justify-content-center">
                         <canvas id="chart{{ $class }}"></canvas>
                     </div>
@@ -18,14 +18,14 @@
         </div>
 
         <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white fw-bold">Nilai Akhir per Mata Pelajaran</div>
+            <div class="card-header bg-white fw-bold">{{ __('Nilai Akhir per Mata Pelajaran') }}</div>
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Mata Pelajaran</th>
-                                <th>Nilai Akhir Seluruh Siswa</th>
+                                <th>{{ __('Mata Pelajaran') }}</th>
+                                <th>{{ __('Nilai Akhir Seluruh Siswa') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="ps-1">
                     <button class="btn btn-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2 mt-1 p-0 border-0" style="color: #1b68cf; font-size: 0.95rem;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
-                        <span>Account Settings</span>
+                        <span>{{ __('Account Settings') }}</span>
                         <i class="bi bi-arrow-right"></i>
                     </button>
                 </div>

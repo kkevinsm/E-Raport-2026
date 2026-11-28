@@ -20,6 +20,21 @@ Route::post('/profile/update', [AuthController::class, 'updateProfile'])->name('
 Route::get('/web-settings', function () {
     return view('web-settings');
 })->name('web.settings')->middleware('auth');
+Route::post('/locale', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'locale' => ['required', 'in:id,en'],
+    ]);
+
+    $locale = $validated['locale'];
+    $request->session()->put('locale', $locale);
+    $cookie = cookie('app_locale', $locale, 60 * 24 * 365);
+
+    if ($request->expectsJson()) {
+        return response()->json(['locale' => $locale])->withCookie($cookie);
+    }
+
+    return back()->withCookie($cookie);
+})->name('locale.switch')->middleware('auth');
 
 // ==========================================
 // RUTE KHUSUS ADMIN

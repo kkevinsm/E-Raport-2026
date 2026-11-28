@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,8 +46,57 @@
         overflow: hidden; 
         border: none !important;
     }
+    .card:has(.dropdown-menu.show) {
+        overflow: visible !important;
+        z-index: 20;
+    }
     .card-header {
         border-bottom: 1px solid #f0f0f0; 
+    }
+
+    /* Card-style Dropdowns (Global across E-Raport) */
+    .dropdown-toggle-card {
+        border-radius: 12px !important;
+        padding: 0.5rem 1rem !important;
+        font-weight: 500;
+        border: 1px solid rgba(0, 0, 0, 0.16) !important;
+        background-color: transparent;
+        color: #212529;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .dropdown-toggle-card:hover,
+    .dropdown-toggle-card:focus,
+    .dropdown-toggle-card.show {
+        background-color: rgba(0, 0, 0, 0.04) !important;
+        border-color: rgba(0, 0, 0, 0.28) !important;
+        color: #212529 !important;
+    }
+    .dropdown-menu {
+        border-radius: 16px !important;
+        padding: 8px !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+        min-width: 190px;
+        margin-top: 6px !important;
+    }
+    .dropdown-item {
+        border-radius: 10px !important;
+        padding: 9px 14px !important;
+        font-weight: 500;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+        background-color: rgba(0, 0, 0, 0.06) !important;
+    }
+    .dropdown-item.active,
+    .dropdown-item:active {
+        background-color: rgba(27, 104, 207, 0.12) !important;
+        color: #1b68cf !important;
     }
 
     /* Sidebar Modern Styles (myITS style) */
@@ -216,11 +265,35 @@
     [data-bs-theme="dark"] .form-control::placeholder {
         color: #6e7681;
     }
-    [data-bs-theme="dark"] .dropdown-item {
-        color: #e6edf3;
+    [data-bs-theme="dark"] .dropdown-toggle-card {
+        border-color: rgba(255, 255, 255, 0.2) !important;
+        color: #f0f6fc !important;
+        background-color: transparent !important;
     }
-    [data-bs-theme="dark"] .dropdown-item:hover {
-        background-color: rgba(255, 255, 255, 0.08);
+    [data-bs-theme="dark"] .dropdown-toggle-card:hover,
+    [data-bs-theme="dark"] .dropdown-toggle-card:focus,
+    [data-bs-theme="dark"] .dropdown-toggle-card.show {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        border-color: rgba(255, 255, 255, 0.35) !important;
+        color: #f0f6fc !important;
+    }
+    [data-bs-theme="dark"] .dropdown-menu {
+        background-color: #1c2128 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+    }
+    [data-bs-theme="dark"] .dropdown-item {
+        color: #e6edf3 !important;
+    }
+    [data-bs-theme="dark"] .dropdown-item:hover,
+    [data-bs-theme="dark"] .dropdown-item:focus {
+        background-color: rgba(255, 255, 255, 0.09) !important;
+        color: #ffffff !important;
+    }
+    [data-bs-theme="dark"] .dropdown-item.active,
+    [data-bs-theme="dark"] .dropdown-item:active {
+        background-color: rgba(56, 139, 253, 0.2) !important;
+        color: #79c0ff !important;
     }
     [data-bs-theme="dark"] .dataTables_wrapper .dataTables_info,
     [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length,
@@ -258,7 +331,7 @@
         </a>
         <div class="dropdown ms-auto me-2 me-lg-4">
             <button class="btn btn-link text-decoration-none d-flex align-items-center text-dark fw-semibold p-0 border-0" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="me-2 d-none d-sm-inline">Halo, {{ Auth::user()->name }}</span>
+                <span class="me-2 d-none d-sm-inline">{{ __('Halo') }}, {{ Auth::user()->name }}</span>
                 <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px; font-size: 1.1rem; background-color: #1b68cf !important;">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </div>
@@ -279,7 +352,7 @@
                 <li>
                     <button class="dropdown-item d-flex align-items-center text-dark py-2 gap-2 mb-1" style="border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
                         <i class="bi bi-gear fs-5 text-secondary"></i>
-                        <span class="fw-medium">Account Settings</span>
+                        <span class="fw-medium">{{ __('Account Settings') }}</span>
                     </button>
                 </li>
                 <li>
@@ -287,7 +360,7 @@
                         @csrf
                         <button type="submit" class="dropdown-item d-flex align-items-center text-danger py-2 gap-2" style="border-radius: 6px;">
                             <i class="bi bi-box-arrow-right fs-5"></i>
-                            <span class="fw-medium">Sign Out</span>
+                            <span class="fw-medium">{{ __('Sign Out') }}</span>
                         </button>
                     </form>
                 </li>
@@ -305,34 +378,34 @@
                     @if(Auth::user()->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                             <i class="bi bi-house-door-fill"></i>
-                            <span>Dashboard</span>
+                            <span>{{ __('Dashboard') }}</span>
                         </a>
                         <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
                             <i class="bi bi-person-badge-fill"></i>
-                            <span>Users (Guru)</span>
+                            <span>{{ __('Users (Guru)') }}</span>
                         </a>
                         <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
                             <i class="bi bi-mortarboard-fill"></i>
-                            <span>Students</span>
+                            <span>{{ __('Students') }}</span>
                         </a>
                         <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
                             <i class="bi bi-journal-bookmark-fill"></i>
-                            <span>Courses</span>
+                            <span>{{ __('Courses') }}</span>
                         </a>
                         
                     @elseif(Auth::user()->role === 'student')
                         <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
                             <i class="bi bi-house-door-fill"></i>
-                            <span>Dashboard Nilai</span>
+                            <span>{{ __('Dashboard Nilai') }}</span>
                         </a>
                         <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
                             <i class="bi bi-person-fill"></i>
-                            <span>Profil Saya</span>
+                            <span>{{ __('Profil Saya') }}</span>
                         </a>
                     @endif
                     <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
                         <i class="bi bi-gear-fill"></i>
-                        <span>Web Settings</span>
+                        <span>{{ __('Web Settings') }}</span>
                     </a>
                 </div>
             </div>
@@ -453,6 +526,65 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Upgrade native <select class="form-select"> (outside DataTables length) into card-style dropdowns
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('select.form-select').forEach(function (selectEl) {
+            if (selectEl.closest('.dataTables_length') || selectEl.classList.contains('no-custom-select') || selectEl.multiple) {
+                return;
+            }
+
+            var wrapper = document.createElement('div');
+            wrapper.className = 'dropdown w-100';
+
+            var toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'btn dropdown-toggle dropdown-toggle-card w-100 text-start';
+            toggleBtn.setAttribute('data-bs-toggle', 'dropdown');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+
+            var labelSpan = document.createElement('span');
+            labelSpan.className = 'text-truncate';
+            var selectedOpt = selectEl.options[selectEl.selectedIndex];
+            labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+            toggleBtn.appendChild(labelSpan);
+
+            var menu = document.createElement('ul');
+            menu.className = 'dropdown-menu w-100';
+            menu.style.maxHeight = '260px';
+            menu.style.overflowY = 'auto';
+
+            Array.from(selectEl.options).forEach(function (opt) {
+                var li = document.createElement('li');
+                var item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'dropdown-item text-truncate' + (opt.selected ? ' active' : '');
+                item.textContent = opt.textContent;
+                if (opt.disabled) {
+                    item.disabled = true;
+                }
+                item.addEventListener('click', function () {
+                    selectEl.value = opt.value;
+                    labelSpan.textContent = opt.textContent;
+                    menu.querySelectorAll('.dropdown-item').forEach(function (el) {
+                        el.classList.remove('active');
+                    });
+                    item.classList.add('active');
+                    selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                li.appendChild(item);
+                menu.appendChild(li);
+            });
+
+            selectEl.classList.add('d-none');
+            selectEl.parentNode.insertBefore(wrapper, selectEl);
+            wrapper.appendChild(toggleBtn);
+            wrapper.appendChild(menu);
+            wrapper.appendChild(selectEl);
+        });
+    });
+</script>
 
 @stack('scripts')
 
