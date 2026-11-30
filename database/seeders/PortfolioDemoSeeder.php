@@ -10,6 +10,7 @@ use App\Models\ScoreCategory;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class PortfolioDemoSeeder extends Seeder
@@ -19,6 +20,10 @@ class PortfolioDemoSeeder extends Seeder
      */
     public function run(): void
     {
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement('ALTER TABLE public.users DROP CONSTRAINT IF EXISTS users_role_check');
+        }
+
         $demoPassword = Hash::make('demo123');
 
         // 1. Akun Admin ke-2 (khusus Demo Portfolio)
