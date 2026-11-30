@@ -49,11 +49,18 @@ class AdminController extends Controller
         // Mengambil data nilai akhir per mapel untuk tabel
         $averageScores = \App\Models\Course::withAvg('scores', 'score')->get();
 
-        // Ringkasan Akademik untuk kolom kanan dashboard
+        // Ringkasan Akademik & Top 10 Siswa untuk kolom kanan dashboard
         $totalStudents = Student::count();
         $totalGurus = User::where('role', 'guru')->count();
         $totalCourses = Course::count();
         $schoolAvgScore = Score::avg('score') ?? 0;
+
+        $topStudents = Student::with(['user', 'major'])
+            ->withAvg('scores', 'score')
+            ->whereHas('scores')
+            ->orderByDesc('scores_avg_score')
+            ->take(10)
+            ->get();
 
         return view('admin.dashboard', compact(
             'chartData',
@@ -61,7 +68,8 @@ class AdminController extends Controller
             'totalStudents',
             'totalGurus',
             'totalCourses',
-            'schoolAvgScore'
+            'schoolAvgScore',
+            'topStudents'
         ));
     }
 

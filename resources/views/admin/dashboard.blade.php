@@ -46,13 +46,42 @@
                             <tr>
                                 <th>{{ __('Mata Pelajaran') }}</th>
                                 <th>{{ __('Nilai Akhir Seluruh Siswa') }}</th>
+                                <th>{{ __('Predikat') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($averageScores as $course)
+                            @php
+                                $avg = $course->scores_avg_score;
+                                if ($avg === null) {
+                                    $predikatLabel = '-';
+                                    $predikatClass = 'bg-secondary-subtle text-secondary';
+                                } elseif ($avg >= 90) {
+                                    $predikatLabel = __('Sangat Baik');
+                                    $predikatClass = 'bg-success-subtle text-success';
+                                } elseif ($avg >= 80) {
+                                    $predikatLabel = __('Baik');
+                                    $predikatClass = 'bg-primary-subtle text-primary';
+                                } elseif ($avg >= 70) {
+                                    $predikatLabel = __('Cukup');
+                                    $predikatClass = 'bg-warning-subtle text-warning';
+                                } else {
+                                    $predikatLabel = __('Perlu Bimbingan');
+                                    $predikatClass = 'bg-danger-subtle text-danger';
+                                }
+                            @endphp
                             <tr>
-                                <td>{{ $course->name }}</td>
-                                <td><span class="badge bg-primary">{{ number_format($course->scores_avg_score, 1) }}</span></td>
+                                <td class="fw-medium">{{ $course->name }}</td>
+                                <td>
+                                    <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1">
+                                        {{ $avg !== null ? number_format($avg, 1) : '-' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill {{ $predikatClass }} fw-semibold px-2 py-1">
+                                        {{ $predikatLabel }}
+                                    </span>
+                                </td>
                             </tr>
                             @endforeach
                         </tbody>
@@ -144,6 +173,52 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Card Siswa Nilai Tertinggi (Top 10 di Sekolah) -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-0 fw-bold text-dark">{{ __('Siswa Nilai Tertinggi') }}</h6>
+                    <small class="text-muted" style="font-size: 0.74rem;">{{ __('Top 10 di Sekolah') }}</small>
+                </div>
+                <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-warning-subtle text-warning" style="width: 30px; height: 30px;">
+                    <i class="mdi mdi-trophy-outline" style="font-size: 1.05rem;"></i>
+                </span>
+            </div>
+            <div class="card-body p-3">
+                @forelse($topStudents as $index => $topStudent)
+                    @php
+                        $rank = $index + 1;
+                        $rankClass = match ($rank) {
+                            1 => 'bg-warning-subtle text-warning',
+                            2 => 'bg-primary-subtle text-primary',
+                            3 => 'bg-info-subtle text-info',
+                            default => 'bg-secondary-subtle text-secondary',
+                        };
+                    @endphp
+                    <div class="d-flex align-items-center justify-content-between gap-2 py-2 {{ !$loop->last ? 'border-bottom' : '' }}">
+                        <div class="d-flex align-items-center gap-2 overflow-hidden">
+                            <span class="badge rounded-circle d-inline-flex align-items-center justify-content-center fw-bold flex-shrink-0 {{ $rankClass }}" style="width: 26px; height: 26px; font-size: 0.72rem;">
+                                {{ $rank }}
+                            </span>
+                            <div class="overflow-hidden">
+                                <div class="fw-semibold text-dark text-truncate" style="font-size: 0.85rem;">
+                                    {{ $topStudent->user->name ?? '-' }}
+                                </div>
+                                <small class="text-muted d-block text-truncate" style="font-size: 0.72rem;">
+                                    {{ $topStudent->class_name }} &bull; {{ $topStudent->major->name_major ?? '-' }}
+                                </small>
+                            </div>
+                        </div>
+                        <span class="badge rounded-pill bg-success-subtle text-success fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem;">
+                            {{ number_format($topStudent->scores_avg_score, 1) }}
+                        </span>
+                    </div>
+                @empty
+                    <p class="text-muted text-center small my-3 mb-0">{{ __('Belum ada data nilai siswa') }}</p>
+                @endforelse
             </div>
         </div>
     </div>
