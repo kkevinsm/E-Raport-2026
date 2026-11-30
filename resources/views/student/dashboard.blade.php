@@ -56,14 +56,14 @@
                     </div>
                     <div class="col-md-3 d-flex gap-2">
                         <button type="submit" class="btn btn-primary w-100 fw-semibold" style="border-radius: 8px; padding-top: 0.6rem; padding-bottom: 0.6rem;">
-                            <i class="bi bi-search me-1"></i> Filter
+                            <i class="mdi mdi-magnify me-1"></i> Filter
                         </button>
                         @if($selectedYear && $selectedSemester)
                             <a href="{{ route('student.export_pdf', ['academic_year' => $selectedYear, 'semester' => $selectedSemester]) }}" 
                                class="btn btn-outline-danger w-100 fw-semibold d-flex align-items-center justify-content-center gap-1" 
                                style="border-radius: 8px; padding-top: 0.6rem; padding-bottom: 0.6rem;" 
                                title="Download PDF Rapor">
-                                <i class="bi bi-file-pdf-fill fs-5"></i>
+                                <i class="mdi mdi-file-pdf-box fs-5"></i>
                                 <span>PDF</span>
                             </a>
                         @endif
@@ -77,7 +77,7 @@
 <div class="card shadow-sm border-0 mb-4 bg-white">
     <div class="card-header bg-white py-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
         <div>
-            <h6 class="mb-0 fw-bold text-dark"><i class="bi bi-card-checklist me-2 text-primary"></i>Laporan Hasil Belajar</h6>
+            <h6 class="mb-0 fw-bold text-dark"><i class="mdi mdi-clipboard-check-outline me-2 text-primary"></i>Laporan Hasil Belajar</h6>
             @if($selectedYear && $selectedSemester)
                 <small class="text-muted">Tahun Ajaran: <strong>{{ $selectedYear }}</strong> | {{ $selectedSemester == 1 ? 'Semester 1 (Ganjil)' : 'Semester 2 (Genap)' }}</small>
             @endif
@@ -138,7 +138,7 @@
                         <tr>
                             <td colspan="4" class="text-center py-5 text-muted">
                                 <div class="mb-3">
-                                    <i class="bi bi-journal-x fs-1 text-secondary opacity-50"></i>
+                                    <i class="mdi mdi-book-remove-outline fs-1 text-secondary opacity-50"></i>
                                 </div>
                                 <h6 class="fw-bold mb-1">Data Nilai Tidak Ditemukan</h6>
                                 <p class="mb-0 text-muted" style="font-size: 0.9rem;">

@@ -73,7 +73,7 @@
                                             data-bs-toggle="modal" 
                                             data-bs-target="#cpModal{{ $student->id }}" 
                                             style="border-radius: 6px;">
-                                        <i class="bi {{ $hasCp ? 'bi-chat-left-check-fill' : 'bi-chat-left-text' }} me-1"></i> CP
+                                        <i class="mdi {{ $hasCp ? 'mdi-message-check' : 'mdi-message-text-outline' }} me-1"></i> CP
                                     </button>
 
                                     <!-- Modal CP for Student -->
@@ -174,15 +174,15 @@
                             btn.classList.remove('btn-outline-primary');
                             btn.classList.add('btn-success');
                             if (icon) {
-                                icon.classList.remove('bi-chat-left-text');
-                                icon.classList.add('bi-chat-left-check-fill');
+                                icon.classList.remove('mdi-message-text-outline');
+                                icon.classList.add('mdi-message-check');
                             }
                         } else {
                             btn.classList.remove('btn-success');
                             btn.classList.add('btn-outline-primary');
                             if (icon) {
-                                icon.classList.remove('bi-chat-left-check-fill');
-                                icon.classList.add('bi-chat-left-text');
+                                icon.classList.remove('mdi-message-check');
+                                icon.classList.add('mdi-message-text-outline');
                             }
                         }
                     }

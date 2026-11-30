@@ -5,14 +5,14 @@
 {{-- Header --}}
 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
     <div>
-        <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-arrow-up-circle-fill me-2 text-primary"></i>Naik Kelas / Lulus (Migrate)</h5>
+        <h5 class="fw-bold mb-1 text-dark"><i class="mdi mdi-arrow-up-bold-circle me-2 text-primary"></i>Naik Kelas / Lulus (Migrate)</h5>
         <p class="text-muted mb-0" style="font-size: 0.9rem;">
             Kelas <strong>10 → 11</strong>, <strong>11 → 12</strong>, dan <strong>12 → Telah Lulus</strong>.
             Nilai & mata pelajaran semester sebelumnya tetap tersimpan.
         </p>
     </div>
     <a href="{{ route('admin.students') }}" class="btn btn-secondary btn-sm">
-        <i class="bi bi-arrow-left me-1"></i> Kembali
+        <i class="mdi mdi-arrow-left me-1"></i> Kembali
     </a>
 </div>
 
@@ -20,7 +20,7 @@
     {{-- Empty State --}}
     <div class="card shadow-sm border-0">
         <div class="card-body text-center py-5">
-            <i class="bi bi-people fs-1 text-secondary opacity-50 mb-3 d-block"></i>
+            <i class="mdi mdi-account-group-outline fs-1 text-secondary opacity-50 mb-3 d-block"></i>
             <h6 class="fw-bold text-dark mb-1">Tidak Ada Siswa yang Dapat Dimigrate</h6>
             <p class="text-muted mb-0">Belum ada data siswa kelas 10, 11, atau 12.</p>
         </div>
@@ -81,18 +81,18 @@
                                     $currentBadge = 'bg-info';
                                     $newLabel     = '11 ' . $suffix;
                                     $newBadge     = 'bg-warning text-dark';
-                                    $newIcon      = 'bi-arrow-up-circle-fill text-warning';
+                                    $newIcon      = 'mdi-arrow-up-bold-circle text-warning';
                                 } elseif ($grade === 11) {
                                     $currentBadge = 'bg-warning text-dark';
                                     $newLabel     = '12 ' . $suffix;
                                     $newBadge     = 'bg-danger';
-                                    $newIcon      = 'bi-arrow-up-circle-fill text-danger';
+                                    $newIcon      = 'mdi-arrow-up-bold-circle text-danger';
                                 } else {
                                     // Kelas 12 → Lulus
                                     $currentBadge = 'bg-danger';
                                     $newLabel     = 'Telah Lulus';
                                     $newBadge     = 'bg-success';
-                                    $newIcon      = 'bi-patch-check-fill text-success';
+                                    $newIcon      = 'mdi-check-decagram text-success';
                                 }
                             @endphp
                             <tr class="student-row" data-grade="{{ $grade }}">
@@ -123,7 +123,7 @@
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
-                                        <i class="bi {{ $newIcon }} fs-5"></i>
+                                        <i class="mdi {{ $newIcon }} fs-5"></i>
                                         <span class="badge {{ $newBadge }} rounded-pill px-3 py-2 fw-semibold" style="font-size: 0.8rem;">
                                             {{ $newLabel }}
                                         </span>
@@ -142,7 +142,7 @@
         <div class="card-body py-3 px-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
             <div>
                 <p class="mb-0 fw-semibold text-dark">
-                    <i class="bi bi-info-circle text-primary me-1"></i>
+                    <i class="mdi mdi-information-outline text-primary me-1"></i>
                     Siswa terpilih: <span id="actionCount" class="text-primary fw-bold">0</span> dari <strong>{{ $students->count() }}</strong> siswa
                 </p>
                 <small class="text-muted">Nilai & mapel lama <strong>tidak akan terhapus</strong>.</small>
@@ -150,7 +150,7 @@
             <button type="button" class="btn btn-primary fw-semibold px-4 d-flex align-items-center gap-2"
                     id="btnProses" disabled
                     data-bs-toggle="modal" data-bs-target="#confirmModal">
-                <i class="bi bi-arrow-up-circle-fill fs-5"></i>
+                <i class="mdi mdi-arrow-up-bold-circle fs-5"></i>
                 Proses Migrate
             </button>
         </div>
@@ -164,7 +164,7 @@
         <div class="modal-content border-0 shadow">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold text-dark">
-                    <i class="bi bi-arrow-up-circle-fill text-primary me-2"></i>
+                    <i class="mdi mdi-arrow-up-bold-circle text-primary me-2"></i>
                     Konfirmasi Migrate Kelas
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -181,18 +181,18 @@
                 </div>
 
                 <div class="alert alert-info border-0 rounded-3 py-2 mb-2">
-                    <i class="bi bi-shield-check me-2"></i>
+                    <i class="mdi mdi-shield-check-outline me-2"></i>
                     <strong>Data aman:</strong> Nilai dan mata pelajaran lama <strong>tidak akan dihapus</strong>.
                 </div>
                 <div class="alert alert-warning border-0 rounded-3 py-2 mb-0">
-                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <i class="mdi mdi-alert-outline me-2"></i>
                     Tindakan ini <strong>tidak dapat dibatalkan</strong>. Pastikan daftar siswa sudah benar.
                 </div>
             </div>
             <div class="modal-footer border-0 pt-0">
                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                 <button type="button" class="btn btn-primary fw-semibold px-4" id="btnConfirm">
-                    <i class="bi bi-check-lg me-1"></i> Ya, Proses!
+                    <i class="mdi mdi-check me-1"></i> Ya, Proses!
                 </button>
             </div>
         </div>

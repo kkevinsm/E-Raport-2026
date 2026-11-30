@@ -9,7 +9,7 @@
         <div class="card-body p-4">
             <div class="d-flex align-items-start gap-3">
                 <div class="pt-1">
-                    <i class="bi bi-moon fs-4 text-secondary" id="webSettingsThemeIcon"></i>
+                    <i class="mdi mdi-weather-night fs-4 text-secondary" id="webSettingsThemeIcon"></i>
                 </div>
                 <div class="flex-grow-1">
                     <h6 class="fw-bold text-dark mb-1">{{ __('Display Mode') }}</h6>
@@ -40,7 +40,7 @@
         <div class="card-body p-4">
             <div class="d-flex align-items-start gap-3">
                 <div class="pt-1">
-                    <i class="bi bi-translate fs-4 text-secondary"></i>
+                    <i class="mdi mdi-translate fs-4 text-secondary"></i>
                 </div>
                 <div class="flex-grow-1">
                     <h6 class="fw-bold text-dark mb-1">{{ __('Language') }}</h6>
@@ -103,8 +103,8 @@
             var effective = resolveTheme(mode);
             if (iconEl) {
                 iconEl.className = effective === 'dark'
-                    ? 'bi bi-moon fs-4 text-primary'
-                    : 'bi bi-sun fs-4 text-warning';
+                    ? 'mdi mdi-weather-night fs-4 text-primary'
+                    : 'mdi mdi-weather-sunny fs-4 text-warning';
             }
         }
 

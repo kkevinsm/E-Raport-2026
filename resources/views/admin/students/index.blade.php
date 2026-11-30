@@ -7,13 +7,13 @@
         
         <div class="d-flex flex-wrap gap-2">
             <button type="button" id="btnExportBulk" class="btn btn-sm btn-info text-white fw-semibold d-none" data-bs-toggle="modal" data-bs-target="#exportBulkModal">
-                <i class="bi bi-file-pdf-fill me-1"></i> Cetak PDF Terpilih
+                <i class="mdi mdi-file-pdf-box me-1"></i> Cetak PDF Terpilih
             </button>
             <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#importModal">
-                <i class="bi bi-upload me-1"></i> Import Data Siswa
+                <i class="mdi mdi-upload me-1"></i> Import Data Siswa
             </button>
             <a href="{{ route('admin.migrate_kelas') }}" class="btn btn-sm btn-warning text-dark fw-semibold">
-                <i class="bi bi-arrow-up-circle-fill me-1"></i> Naik Kelas
+                <i class="mdi mdi-arrow-up-bold-circle me-1"></i> Naik Kelas
             </a>
             <a href="{{ route('admin.students.create') }}" class="btn btn-sm btn-primary">+ Tambah Siswa</a>
         </div>
@@ -99,7 +99,7 @@
                     </div>
                     <div class="mb-2">
                         <a href="{{ asset('templates/template_siswa.xlsx') }}" class="btn btn-sm btn-outline-secondary w-100 fw-semibold" download>
-                            <i class="bi bi-download me-1"></i> Download Template .xlsx
+                            <i class="mdi mdi-download me-1"></i> Download Template .xlsx
                         </a>
                     </div>
                 </div>
@@ -152,7 +152,7 @@
                 <div class="modal-footer border-top-0 pt-0 pb-4 px-4 d-flex gap-2">
                     <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal" style="border-radius: 8px;">Batal</button>
                     <button type="submit" class="btn btn-primary px-4" style="background-color: #1b68cf; border-color: #1b68cf; border-radius: 8px;">
-                        <i class="bi bi-file-pdf-fill me-1"></i> Cetak PDF
+                        <i class="mdi mdi-file-pdf-box me-1"></i> Cetak PDF
                     </button>
                 </div>
             </form>

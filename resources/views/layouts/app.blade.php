@@ -15,7 +15,7 @@
     </script>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-square.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
     <style>
     /* Merapikan elemen DataTables */
@@ -347,7 +347,7 @@
     <div class="container-fluid">
         @if(Auth::user()->role !== 'guru')
             <button class="btn btn-link text-dark d-lg-none me-2 p-0 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
-                <i class="bi bi-list fs-2" style="line-height: 1;"></i>
+                <i class="mdi mdi-menu fs-2" style="line-height: 1;"></i>
             </button>
         @endif
         <a class="navbar-brand ms-1 ms-lg-4" href="{{ url('/') }}">
@@ -375,7 +375,7 @@
                 <li><hr class="dropdown-divider my-2"></li>
                 <li>
                     <button class="dropdown-item d-flex align-items-center text-dark py-2 gap-2 mb-1" style="border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
-                        <i class="bi bi-gear fs-5 text-secondary"></i>
+                        <i class="mdi mdi-cog-outline fs-5 text-secondary"></i>
                         <span class="fw-medium">{{ __('Account Settings') }}</span>
                     </button>
                 </li>
@@ -383,7 +383,7 @@
                     <form action="{{ route('logout') }}" method="POST" class="m-0">
                         @csrf
                         <button type="submit" class="dropdown-item d-flex align-items-center text-danger py-2 gap-2" style="border-radius: 6px;">
-                            <i class="bi bi-box-arrow-right fs-5"></i>
+                            <i class="mdi mdi-logout fs-5"></i>
                             <span class="fw-medium">{{ __('Sign Out') }}</span>
                         </button>
                     </form>
@@ -401,34 +401,34 @@
                 <div class="sidebar-menu">
                     @if(Auth::user()->role === 'admin')
                         <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                            <i class="bi bi-house-door-fill"></i>
+                            <i class="mdi mdi-home"></i>
                             <span>{{ __('Dashboard') }}</span>
                         </a>
                         <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
-                            <i class="bi bi-person-badge-fill"></i>
+                            <i class="mdi mdi-account-tie"></i>
                             <span>{{ __('Users (Guru)') }}</span>
                         </a>
                         <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
-                            <i class="bi bi-mortarboard-fill"></i>
+                            <i class="mdi mdi-school"></i>
                             <span>{{ __('Students') }}</span>
                         </a>
                         <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
-                            <i class="bi bi-journal-bookmark-fill"></i>
+                            <i class="mdi mdi-book-open-variant"></i>
                             <span>{{ __('Courses') }}</span>
                         </a>
                         
                     @elseif(Auth::user()->role === 'student')
                         <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
-                            <i class="bi bi-house-door-fill"></i>
+                            <i class="mdi mdi-home"></i>
                             <span>{{ __('Dashboard Nilai') }}</span>
                         </a>
                         <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
-                            <i class="bi bi-person-fill"></i>
+                            <i class="mdi mdi-account"></i>
                             <span>{{ __('Profil Saya') }}</span>
                         </a>
                     @endif
                     <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
-                        <i class="bi bi-gear-fill"></i>
+                        <i class="mdi mdi-cog"></i>
                         <span>{{ __('Web Settings') }}</span>
                     </a>
                 </div>
@@ -471,34 +471,34 @@
         <div class="sidebar-menu">
             @if(Auth::user()->role === 'admin')
                 <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                    <i class="bi bi-house-door-fill"></i>
+                    <i class="mdi mdi-home"></i>
                     <span>Dashboard</span>
                 </a>
                 <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
-                    <i class="bi bi-person-badge-fill"></i>
+                    <i class="mdi mdi-account-tie"></i>
                     <span>Users (Guru)</span>
                 </a>
                 <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
-                    <i class="bi bi-mortarboard-fill"></i>
+                    <i class="mdi mdi-school"></i>
                     <span>Students</span>
                 </a>
                 <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
-                    <i class="bi bi-journal-bookmark-fill"></i>
+                    <i class="mdi mdi-book-open-variant"></i>
                     <span>Courses</span>
                 </a>
                 
             @elseif(Auth::user()->role === 'student')
                 <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
-                    <i class="bi bi-house-door-fill"></i>
+                    <i class="mdi mdi-home"></i>
                     <span>Dashboard Nilai</span>
                 </a>
                 <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
-                    <i class="bi bi-person-fill"></i>
+                    <i class="mdi mdi-account"></i>
                     <span>Profil Saya</span>
                 </a>
             @endif
             <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
-                <i class="bi bi-gear-fill"></i>
+                <i class="mdi mdi-cog"></i>
                 <span>Web Settings</span>
             </a>
         </div>
@@ -539,7 +539,7 @@
                         <input type="password" name="password_confirmation" class="form-control" placeholder="Ulangi password baru">
                     </div>
                     <small class="text-muted d-block mt-2">
-                        <i class="bi bi-info-circle-fill me-1 text-primary"></i> Lupa password? Hubungi Admin Utama jika Anda bukan pengelola server utama.
+                        <i class="mdi mdi-information me-1 text-primary"></i> Lupa password? Hubungi Admin Utama jika Anda bukan pengelola server utama.
                     </small>
                 </div>
                 <div class="modal-footer border-top-0 pt-0 pb-4 px-4 d-flex gap-2">

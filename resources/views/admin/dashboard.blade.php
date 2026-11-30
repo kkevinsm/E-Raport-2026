@@ -49,7 +49,7 @@
             <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-3">
                     <div class="rounded-circle text-white d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 54px; height: 54px; background: linear-gradient(135deg, #1b68cf 0%, #8b5cf6 100%);">
-                        <i class="bi bi-person-fill fs-2"></i>
+                        <i class="mdi mdi-account fs-2"></i>
                     </div>
                     <div class="overflow-hidden">
                         <h5 class="mb-0 fw-bold text-dark text-truncate" style="font-size: 1.15rem;">{{ Auth::user()->name }}</h5>
@@ -58,7 +58,7 @@
                 <div class="ps-1">
                     <button class="btn btn-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2 mt-1 p-0 border-0" style="color: #1b68cf; font-size: 0.95rem;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
                         <span>{{ __('Account Settings') }}</span>
-                        <i class="bi bi-arrow-right"></i>
+                        <i class="mdi mdi-arrow-right"></i>
                     </button>
                 </div>
             </div>
