@@ -65,7 +65,7 @@
         inset: 0;
         pointer-events: none;
         z-index: 0;
-        background: radial-gradient(ellipse 65% 50% at 52% 52%, rgba(27, 104, 207, 0.055), transparent 68%);
+        background: radial-gradient(ellipse 72% 55% at 54% 50%, rgba(27, 104, 207, 0.11), transparent 70%);
     }
     .app-main-container {
         position: relative;
@@ -192,7 +192,7 @@
         color: #e6edf3;
     }
     [data-bs-theme="dark"] body::before {
-        background: radial-gradient(ellipse 65% 50% at 52% 52%, rgba(37, 99, 235, 0.085), transparent 68%);
+        background: radial-gradient(ellipse 72% 55% at 54% 50%, rgba(37, 99, 235, 0.17), transparent 70%);
     }
     [data-bs-theme="dark"] .app-navbar {
         background-color: rgba(22, 27, 34, 0.85) !important;
