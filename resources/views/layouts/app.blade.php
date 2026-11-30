@@ -117,6 +117,67 @@
         color: #1b68cf !important;
     }
 
+    /* Modern Refined Button Palette (Global) */
+    .btn:not(.btn-link):not(.btn-close):not(.dropdown-toggle-card) {
+        border-radius: 9px;
+        font-weight: 500;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .btn-sm:not(.btn-link) {
+        border-radius: 7px !important;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.81rem;
+    }
+    .btn-primary {
+        background-color: #1b68cf !important;
+        border-color: #1b68cf !important;
+        color: #ffffff !important;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+        background-color: #1557b0 !important;
+        border-color: #1557b0 !important;
+    }
+    .btn-info {
+        background-color: rgba(14, 165, 233, 0.13) !important;
+        border-color: rgba(14, 165, 233, 0.26) !important;
+        color: #0369a1 !important;
+    }
+    .btn-info:hover, .btn-info:focus {
+        background-color: rgba(14, 165, 233, 0.23) !important;
+        border-color: rgba(14, 165, 233, 0.38) !important;
+        color: #075985 !important;
+    }
+    .btn-warning {
+        background-color: rgba(245, 158, 11, 0.15) !important;
+        border-color: rgba(245, 158, 11, 0.3) !important;
+        color: #b45309 !important;
+    }
+    .btn-warning:hover, .btn-warning:focus {
+        background-color: rgba(245, 158, 11, 0.25) !important;
+        border-color: rgba(245, 158, 11, 0.42) !important;
+        color: #92400e !important;
+    }
+    .btn-danger {
+        background-color: rgba(239, 68, 68, 0.13) !important;
+        border-color: rgba(239, 68, 68, 0.26) !important;
+        color: #b91c1c !important;
+    }
+    .btn-danger:hover, .btn-danger:focus {
+        background-color: rgba(239, 68, 68, 0.23) !important;
+        border-color: rgba(239, 68, 68, 0.38) !important;
+        color: #991b1b !important;
+    }
+    .btn-success {
+        background-color: rgba(16, 185, 129, 0.14) !important;
+        border-color: rgba(16, 185, 129, 0.28) !important;
+        color: #047857 !important;
+    }
+    .btn-success:hover, .btn-success:focus {
+        background-color: rgba(16, 185, 129, 0.24) !important;
+        border-color: rgba(16, 185, 129, 0.4) !important;
+        color: #065f46 !important;
+    }
+
     /* Sidebar Modern Styles (myITS style) */
     .sidebar-menu {
         padding: 0;
@@ -330,9 +391,89 @@
         color: #e6edf3;
     }
     [data-bs-theme="dark"] .page-item.active .page-link {
-        background-color: #1b68cf;
-        border-color: #1b68cf;
+        background-color: #2563eb;
+        border-color: #2563eb;
         color: #ffffff;
+    }
+    [data-bs-theme="dark"] .btn-primary {
+        background-color: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #ffffff !important;
+    }
+    [data-bs-theme="dark"] .btn-primary:hover,
+    [data-bs-theme="dark"] .btn-primary:focus {
+        background-color: #1d4ed8 !important;
+        border-color: #1d4ed8 !important;
+    }
+    [data-bs-theme="dark"] .btn-secondary {
+        background-color: #262f3d !important;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+        color: #e2e8f0 !important;
+    }
+    [data-bs-theme="dark"] .btn-secondary:hover,
+    [data-bs-theme="dark"] .btn-secondary:focus {
+        background-color: #323d4f !important;
+        color: #ffffff !important;
+    }
+    [data-bs-theme="dark"] .btn-info {
+        background-color: rgba(56, 189, 248, 0.14) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
+        color: #7dd3fc !important;
+    }
+    [data-bs-theme="dark"] .btn-info:hover,
+    [data-bs-theme="dark"] .btn-info:focus {
+        background-color: rgba(56, 189, 248, 0.24) !important;
+        border-color: rgba(56, 189, 248, 0.4) !important;
+        color: #bae6fd !important;
+    }
+    [data-bs-theme="dark"] .btn-warning {
+        background-color: rgba(251, 191, 36, 0.14) !important;
+        border-color: rgba(251, 191, 36, 0.28) !important;
+        color: #fcd34d !important;
+    }
+    [data-bs-theme="dark"] .btn-warning:hover,
+    [data-bs-theme="dark"] .btn-warning:focus {
+        background-color: rgba(251, 191, 36, 0.24) !important;
+        border-color: rgba(251, 191, 36, 0.4) !important;
+        color: #fde68a !important;
+    }
+    [data-bs-theme="dark"] .btn-danger {
+        background-color: rgba(248, 113, 113, 0.14) !important;
+        border-color: rgba(248, 113, 113, 0.28) !important;
+        color: #fca5a5 !important;
+    }
+    [data-bs-theme="dark"] .btn-danger:hover,
+    [data-bs-theme="dark"] .btn-danger:focus {
+        background-color: rgba(248, 113, 113, 0.24) !important;
+        border-color: rgba(248, 113, 113, 0.4) !important;
+        color: #fecaca !important;
+    }
+    [data-bs-theme="dark"] .btn-success {
+        background-color: rgba(52, 211, 153, 0.14) !important;
+        border-color: rgba(52, 211, 153, 0.28) !important;
+        color: #6ee7b7 !important;
+    }
+    [data-bs-theme="dark"] .btn-success:hover,
+    [data-bs-theme="dark"] .btn-success:focus {
+        background-color: rgba(52, 211, 153, 0.24) !important;
+        border-color: rgba(52, 211, 153, 0.4) !important;
+        color: #a7f3d0 !important;
+    }
+    [data-bs-theme="dark"] .nav-tabs {
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    [data-bs-theme="dark"] .nav-tabs .nav-link {
+        color: #9ba6b2;
+    }
+    [data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+        border-color: rgba(255, 255, 255, 0.08);
+        color: #f0f6fc;
+    }
+    [data-bs-theme="dark"] .nav-tabs .nav-link.active {
+        background-color: #1c222b;
+        border-color: rgba(255, 255, 255, 0.12) rgba(255, 255, 255, 0.12) #161b22;
+        color: #79c0ff;
+        font-weight: 600;
     }
     [data-bs-theme="dark"] .border,
     [data-bs-theme="dark"] .border-bottom,
