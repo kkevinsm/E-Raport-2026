@@ -45,6 +45,7 @@
         border-radius: 16px !important; 
         overflow: hidden; 
         border: none !important;
+        box-shadow: 0 6px 26px rgba(27, 104, 207, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
     }
     .card:has(.dropdown-menu.show) {
         overflow: visible !important;
@@ -52,6 +53,25 @@
     }
     .card-header {
         border-bottom: 1px solid #f0f0f0; 
+    }
+
+    /* Subtle blue ambient glow behind cards on every menu page */
+    body {
+        position: relative;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+            radial-gradient(ellipse 60% 45% at 55% 15%, rgba(27, 104, 207, 0.065), transparent 70%),
+            radial-gradient(ellipse 45% 40% at 85% 80%, rgba(56, 139, 253, 0.045), transparent 70%);
+    }
+    .app-main-container {
+        position: relative;
+        z-index: 1;
     }
 
     /* Card-style Dropdowns (Global across E-Raport) */
@@ -173,6 +193,11 @@
         background-color: #0f131a !important;
         color: #e6edf3;
     }
+    [data-bs-theme="dark"] body::before {
+        background:
+            radial-gradient(ellipse 60% 45% at 55% 15%, rgba(56, 139, 253, 0.09), transparent 70%),
+            radial-gradient(ellipse 45% 40% at 85% 80%, rgba(27, 104, 207, 0.06), transparent 70%);
+    }
     [data-bs-theme="dark"] .app-navbar {
         background-color: rgba(22, 27, 34, 0.85) !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -192,6 +217,9 @@
         background-color: #161b22 !important;
         color: #e6edf3;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    [data-bs-theme="dark"] .card {
+        box-shadow: 0 8px 30px rgba(56, 139, 253, 0.1) !important;
     }
     [data-bs-theme="dark"] .card-header,
     [data-bs-theme="dark"] .bg-white {
@@ -369,7 +397,7 @@
     </div>
 </nav>
 
-<div class="container-fluid mt-4">
+<div class="container-fluid mt-4 app-main-container">
     <div class="row">
         
         @if(Auth::user()->role !== 'guru')
