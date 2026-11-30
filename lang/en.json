@@ -44,5 +44,8 @@
     "Belum ada data siswa": "No student data yet",
     "Nilai Akhir per Mata Pelajaran": "Final Grades per Course",
     "Mata Pelajaran": "Course",
-    "Nilai Akhir Seluruh Siswa": "Final Grade of All Students"
+    "Nilai Akhir Seluruh Siswa": "Final Grade of All Students",
+    "Keamanan Akun (2FA)": "Account Security (2FA)",
+    "Aktif": "Active",
+    "Multi-factor authentication saat login": "Multi-factor authentication on sign-in"
 }

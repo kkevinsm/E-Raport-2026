@@ -682,6 +682,37 @@
                     <small class="text-muted d-block mt-2">
                         <i class="mdi mdi-information me-1 text-primary"></i> Lupa password? Hubungi Admin Utama jika Anda bukan pengelola server utama.
                     </small>
+
+                    <hr class="my-4 text-muted">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <h6 class="fw-bold text-dark mb-0">{{ __('Keamanan Akun (2FA)') }}</h6>
+                        <span class="badge rounded-pill bg-success-subtle text-success fw-semibold px-2 py-1" style="font-size: 0.72rem;">
+                            {{ __('Aktif') }} (Dummy)
+                        </span>
+                    </div>
+                    <div class="p-3 rounded-3 bg-light">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="d-inline-grid" style="grid-template-columns: repeat(2, 8px); gap: 2px;" aria-hidden="true">
+                                    <span style="width: 8px; height: 8px; border-radius: 1.5px; background: #f25022;"></span>
+                                    <span style="width: 8px; height: 8px; border-radius: 1.5px; background: #7fba00;"></span>
+                                    <span style="width: 8px; height: 8px; border-radius: 1.5px; background: #00a4ef;"></span>
+                                    <span style="width: 8px; height: 8px; border-radius: 1.5px; background: #ffb900;"></span>
+                                </span>
+                                <div>
+                                    <div class="fw-semibold text-dark" style="font-size: 0.88rem;">Microsoft Authenticator</div>
+                                    <small class="text-muted" style="font-size: 0.75rem;">{{ __('Multi-factor authentication saat login') }}</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1" style="font-size: 0.72rem;">
+                                OTP: 123456
+                            </span>
+                        </div>
+                        <div class="mt-2 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-1" style="font-size: 0.74rem;">
+                            <span class="text-muted">Secret (Dummy): <code>ERAP-2026-DEMO-AUTH</code></span>
+                            <span class="text-muted">Akun: <strong>{{ Auth::user()->username }}</strong></span>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer border-top-0 pt-0 pb-4 px-4 d-flex gap-2">
                     <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal" style="border-radius: 8px;">Batal</button>
