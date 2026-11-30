@@ -217,13 +217,14 @@
         color: #1b68cf !important;
     }
 
-    /* Navbar glass surface */
+    /* Navbar sticky transparent glassmorphism */
     .app-navbar {
-        background-color: rgba(255, 255, 255, 0.78);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-        position: relative;
+        background-color: rgba(248, 250, 252, 0.55);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        position: sticky;
+        top: 0;
         z-index: 1050;
     }
 
@@ -256,11 +257,10 @@
         background: radial-gradient(ellipse 72% 55% at 54% 50%, rgba(37, 99, 235, 0.17), transparent 70%);
     }
     [data-bs-theme="dark"] .app-navbar {
-        background-color: rgba(22, 27, 34, 0.85) !important;
+        background-color: rgba(15, 19, 26, 0.55) !important;
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
         border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    }
-    [data-bs-theme="dark"] img[src*="logo.png"] {
-        filter: brightness(0) invert(1);
     }
     [data-bs-theme="dark"] .theme-toggle-btn {
         border-color: rgba(255, 255, 255, 0.14);
