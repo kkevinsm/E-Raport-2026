@@ -19,17 +19,31 @@ class AdminController extends Controller
 {
     public function dashboard()
     {
-        // Mengambil data untuk Pie Chart menggunakan angka 10, 11, 12
+        // Mengambil data untuk Pie Chart menggunakan angka 10, 11, 12 dalam 1 query
         $classes = ['10', '11', '12'];
-        $chartData = [];
+        $rows = Student::query()
+            ->join('majors', 'students.id_majors', '=', 'majors.id')
+            ->where(function ($query) use ($classes) {
+                foreach ($classes as $class) {
+                    $query->orWhere('students.class_name', 'like', "$class %");
+                }
+            })
+            ->select(
+                DB::raw("CASE
+                    WHEN students.class_name LIKE '10 %' THEN '10'
+                    WHEN students.class_name LIKE '11 %' THEN '11'
+                    WHEN students.class_name LIKE '12 %' THEN '12'
+                END as grade_key"),
+                'majors.name_major',
+                DB::raw('count(*) as total')
+            )
+            ->groupBy('grade_key', 'majors.name_major')
+            ->get()
+            ->groupBy('grade_key');
 
+        $chartData = [];
         foreach ($classes as $class) {
-            // Menambahkan spasi setelah $class agar sistem mencari string dengan format "10 [Spasi] Nama Jurusan"
-            $chartData[$class] = \App\Models\Student::where('class_name', 'like', "$class %")
-                ->join('majors', 'students.id_majors', '=', 'majors.id')
-                ->select('majors.name_major', DB::raw('count(*) as total'))
-                ->groupBy('majors.name_major')
-                ->get();
+            $chartData[$class] = $rows->get($class, collect())->values();
         }
 
         // Mengambil data nilai akhir per mapel untuk tabel
