@@ -21,7 +21,7 @@
                         </span>
                     </div>
                     <div class="card-body d-flex flex-column justify-content-between p-3">
-                        <div class="position-relative mx-auto" style="width: 170px; height: 170px;">
+                        <div class="position-relative mx-auto" style="width: 185px; height: 185px;">
                             <canvas id="chart{{ $class }}"></canvas>
                             @if($classTotal > 0)
                             <div class="position-absolute top-50 start-50 translate-middle text-center pointer-events-none" style="pointer-events: none;">
@@ -109,6 +109,18 @@
         const studentWord = @json(__('Siswa'));
         const emptyText = @json(__('Belum ada data siswa'));
 
+        function abbreviateMajor(name) {
+            if (!name) return '';
+            const map = {
+                'Desain Komunikasi Visual': 'DKV',
+                'Teknik Kendaraan Ringan': 'TKR',
+                'Teknik Instalasi Tenaga Listrik': 'TITL',
+                'Teknik Pemesinan': 'TPM'
+            };
+            if (map[name]) return map[name];
+            return name.split(/\s+/).map(w => w[0] ? w[0].toUpperCase() : '').join('');
+        }
+
         ['10', '11', '12'].forEach(cls => {
             const data = chartData[cls];
             const canvas = document.getElementById('chart' + cls);
@@ -138,13 +150,19 @@
                         plugins: {
                             legend: { display: false },
                             tooltip: {
-                                padding: 10,
+                                padding: 8,
                                 cornerRadius: 10,
+                                boxWidth: 9,
+                                boxHeight: 9,
+                                bodyFont: { size: 12, weight: '600' },
                                 callbacks: {
+                                    title: function() {
+                                        return '';
+                                    },
                                     label: function(ctx) {
                                         const val = ctx.parsed || 0;
                                         const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-                                        return ` ${ctx.label}: ${val} ${studentWord.toLowerCase()} (${pct}%)`;
+                                        return ` ${abbreviateMajor(ctx.label)}: ${val} ${studentWord.toLowerCase()} (${pct}%)`;
                                     }
                                 }
                             }
