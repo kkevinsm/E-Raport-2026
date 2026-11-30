@@ -86,6 +86,9 @@
             background-color: #0d1117;
             border-color: rgba(255, 255, 255, 0.1);
         }
+        [data-bs-theme="dark"] img[src*="logo.png"] {
+            filter: brightness(0) invert(1);
+        }
     </style>
 </head>
 <body>

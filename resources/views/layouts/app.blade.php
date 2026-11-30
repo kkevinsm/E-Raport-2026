@@ -259,6 +259,9 @@
         background-color: rgba(22, 27, 34, 0.85) !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
+    [data-bs-theme="dark"] img[src*="logo.png"] {
+        filter: brightness(0) invert(1);
+    }
     [data-bs-theme="dark"] .theme-toggle-btn {
         border-color: rgba(255, 255, 255, 0.14);
         background-color: rgba(255, 255, 255, 0.06);
