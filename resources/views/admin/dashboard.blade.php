@@ -91,6 +91,61 @@
                 <p class="fw-semibold mb-0" style="color: #1b68cf; font-size: 1.05rem;">{{ now()->translatedFormat('d F Y') }}</p>
             </div>
         </div>
+
+        <!-- Card Ringkasan Akademik (2x2 Grid) -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-dark">{{ __('Ringkasan Akademik') }}</h6>
+            </div>
+            <div class="card-body p-3">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-primary-subtle text-primary" style="width: 30px; height: 30px;">
+                                    <i class="mdi mdi-school" style="font-size: 1.05rem;"></i>
+                                </span>
+                                <small class="text-muted fw-medium" style="font-size: 0.74rem;">{{ __('Total Siswa') }}</small>
+                            </div>
+                            <div class="fw-bold text-dark lh-1" style="font-size: 1.4rem;">{{ $totalStudents }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-success-subtle text-success" style="width: 30px; height: 30px;">
+                                    <i class="mdi mdi-account-tie" style="font-size: 1.05rem;"></i>
+                                </span>
+                                <small class="text-muted fw-medium" style="font-size: 0.74rem;">{{ __('Total Guru') }}</small>
+                            </div>
+                            <div class="fw-bold text-dark lh-1" style="font-size: 1.4rem;">{{ $totalGurus }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-info-subtle text-info" style="width: 30px; height: 30px;">
+                                    <i class="mdi mdi-book-open-variant" style="font-size: 1.05rem;"></i>
+                                </span>
+                                <small class="text-muted fw-medium" style="font-size: 0.74rem;">{{ __('Total Mapel') }}</small>
+                            </div>
+                            <div class="fw-bold text-dark lh-1" style="font-size: 1.4rem;">{{ $totalCourses }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-warning-subtle text-warning" style="width: 30px; height: 30px;">
+                                    <i class="mdi mdi-chart-line" style="font-size: 1.05rem;"></i>
+                                </span>
+                                <small class="text-muted fw-medium" style="font-size: 0.74rem;">{{ __('Rata-rata Nilai') }}</small>
+                            </div>
+                            <div class="fw-bold text-dark lh-1" style="font-size: 1.4rem;">{{ number_format($schoolAvgScore, 1) }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 @endsection
