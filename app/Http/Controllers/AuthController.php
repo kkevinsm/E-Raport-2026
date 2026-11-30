@@ -94,6 +94,13 @@ class AuthController extends Controller
         return redirect('/');
     }
 
+    public function showAccountSettings()
+    {
+        return view('account-settings', [
+            'user' => Auth::user(),
+        ]);
+    }
+
     public function updateProfile(Request $request)
     {
         $user = Auth::user();

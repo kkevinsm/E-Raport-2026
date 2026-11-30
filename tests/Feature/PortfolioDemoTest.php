@@ -64,6 +64,8 @@ class PortfolioDemoTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $demoAdmin = User::where('username', 'demo.admin')->firstOrFail();
 
+        $this->actingAs($demoAdmin)->get('/account-settings')->assertOk();
+
         $response = $this->actingAs($demoAdmin)->post('/profile/update', [
             'name' => 'Admin Demo Portfolio',
             'password' => 'newpass123',

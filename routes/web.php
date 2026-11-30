@@ -19,6 +19,7 @@ Route::get('/2fa/verify', [AuthController::class, 'showAuthenticator'])->name('2
 Route::post('/2fa/verify', [AuthController::class, 'verifyAuthenticator'])->name('2fa.verify');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
+Route::get('/account-settings', [AuthController::class, 'showAccountSettings'])->name('account.settings')->middleware('auth');
 Route::get('/web-settings', function () {
     return view('web-settings');
 })->name('web.settings')->middleware('auth');

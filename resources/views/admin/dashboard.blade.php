@@ -105,10 +105,10 @@
                     </div>
                 </div>
                 <div class="ps-1">
-                    <button class="btn btn-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2 mt-1 p-0 border-0" style="color: #1b68cf; font-size: 0.95rem;" data-bs-toggle="modal" data-bs-target="#accountSettingsModal">
+                    <a href="{{ route('account.settings') }}" class="btn btn-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2 mt-1 p-0 border-0" style="color: #1b68cf; font-size: 0.95rem;">
                         <span>{{ __('Account Settings') }}</span>
                         <i class="mdi mdi-arrow-right"></i>
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
