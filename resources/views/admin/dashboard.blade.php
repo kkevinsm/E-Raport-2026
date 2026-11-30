@@ -6,11 +6,31 @@
     <div class="col-lg-8">
         <div class="row">
             @foreach(['10', '11', '12'] as $class)
+            @php
+                $classTotal = collect($chartData[$class] ?? [])->sum('total');
+            @endphp
             <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header bg-white fw-bold text-center">{{ __('Kelas') }} {{ $class }}</div>
-                    <div class="card-body d-flex align-items-center justify-content-center">
-                        <canvas id="chart{{ $class }}"></canvas>
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-bold text-dark">{{ __('Kelas') }} {{ $class }}</div>
+                            <small class="text-muted" style="font-size: 0.74rem;">{{ __('Jumlah Siswa per Jurusan') }}</small>
+                        </div>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold px-2 py-1" style="font-size: 0.75rem;">
+                            {{ $classTotal }} {{ __('Siswa') }}
+                        </span>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between p-3">
+                        <div class="position-relative mx-auto" style="width: 170px; height: 170px;">
+                            <canvas id="chart{{ $class }}"></canvas>
+                            @if($classTotal > 0)
+                            <div class="position-absolute top-50 start-50 translate-middle text-center pointer-events-none" style="pointer-events: none;">
+                                <div class="fw-bold text-dark lh-1" style="font-size: 1.5rem;">{{ $classTotal }}</div>
+                                <small class="text-muted" style="font-size: 0.7rem;">{{ __('Total Siswa') }}</small>
+                            </div>
+                            @endif
+                        </div>
+                        <div id="legend{{ $class }}" class="mt-3 d-flex flex-column gap-1" style="font-size: 0.76rem;"></div>
                     </div>
                 </div>
             </div>
@@ -83,28 +103,72 @@
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const chartData = JSON.parse(document.getElementById('chart-data').textContent);
-        
-        // Ubah juga array di JavaScript ini menjadi 10, 11, 12
+        const palette = ['#3b82f6', '#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#ec4899'];
+        const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        const cardBg = isDark ? '#161b22' : '#ffffff';
+        const studentWord = @json(__('Siswa'));
+        const emptyText = @json(__('Belum ada data siswa'));
+
         ['10', '11', '12'].forEach(cls => {
             const data = chartData[cls];
-            
-            // Cek apakah ada data siswa untuk kelas tersebut
-            if(data && data.length > 0) {
-                new Chart(document.getElementById('chart' + cls), {
-                    type: 'pie',
+            const canvas = document.getElementById('chart' + cls);
+            const legendEl = document.getElementById('legend' + cls);
+
+            if (data && data.length > 0) {
+                const total = data.reduce((sum, d) => sum + Number(d.total), 0);
+
+                new Chart(canvas, {
+                    type: 'doughnut',
                     data: {
                         labels: data.map(d => d.name_major),
                         datasets: [{
-                            data: data.map(d => d.total),
-                            backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796']
+                            data: data.map(d => Number(d.total)),
+                            backgroundColor: data.map((_, i) => palette[i % palette.length]),
+                            borderColor: cardBg,
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            spacing: 2,
+                            hoverOffset: 6
                         }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '68%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                padding: 10,
+                                cornerRadius: 10,
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const val = ctx.parsed || 0;
+                                        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+                                        return ` ${ctx.label}: ${val} ${studentWord.toLowerCase()} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
                     }
                 });
+
+                if (legendEl) {
+                    legendEl.innerHTML = data.map((d, i) => {
+                        const color = palette[i % palette.length];
+                        return `
+                            <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <span class="rounded-circle flex-shrink-0" style="width: 9px; height: 9px; background-color: ${color};"></span>
+                                    <span class="text-muted text-truncate" title="${d.name_major}">${d.name_major}</span>
+                                </div>
+                                <span class="fw-semibold text-dark flex-shrink-0">${d.total}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
             } else {
-                // Jika kosong, sembunyikan canvas dan tampilkan teks alternatif
-                let canvas = document.getElementById('chart' + cls);
                 canvas.style.display = 'none';
-                canvas.parentElement.innerHTML = '<p class="text-muted text-center my-4">Belum ada data siswa</p>';
+                canvas.parentElement.innerHTML = `<p class="text-muted text-center my-5">${emptyText}</p>`;
             }
         });
     });
