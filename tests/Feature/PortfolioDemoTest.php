@@ -43,7 +43,17 @@ class PortfolioDemoTest extends TestCase
                 'password' => 'demo123',
             ]);
 
-            $response->assertRedirect($expectedRoute);
+            $response->assertRedirect('/2fa/verify');
+            $this->get('/2fa/verify')->assertOk();
+
+            // Wrong OTP should fail
+            $this->post('/2fa/verify', ['code' => '000000'])
+                ->assertSessionHasErrors('code');
+
+            // Valid dummy Microsoft Authenticator OTP should log in
+            $this->post('/2fa/verify', ['code' => '123456'])
+                ->assertRedirect($expectedRoute);
+
             $this->get($expectedRoute)->assertOk();
             $this->post('/logout');
         }

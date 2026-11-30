@@ -15,6 +15,8 @@ Route::get('/', function () {
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::get('/2fa/verify', [AuthController::class, 'showAuthenticator'])->name('2fa.show');
+Route::post('/2fa/verify', [AuthController::class, 'verifyAuthenticator'])->name('2fa.verify');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/profile/update', [AuthController::class, 'updateProfile'])->name('profile.update')->middleware('auth');
 Route::get('/web-settings', function () {
