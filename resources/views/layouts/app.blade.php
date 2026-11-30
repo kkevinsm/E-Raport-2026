@@ -486,11 +486,9 @@
 
 <nav class="navbar navbar-expand-lg app-navbar">
     <div class="container-fluid">
-        @if(Auth::user()->role !== 'guru')
-            <button class="btn btn-link text-dark d-lg-none me-2 p-0 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
-                <i class="mdi mdi-menu fs-2" style="line-height: 1;"></i>
-            </button>
-        @endif
+        <button class="btn btn-link text-dark d-lg-none me-2 p-0 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+            <i class="mdi mdi-menu fs-2" style="line-height: 1;"></i>
+        </button>
         <a class="navbar-brand ms-1 ms-lg-4" href="{{ url('/') }}">
             <img src="{{ asset('images/logo.png') }}" alt="Logo E-Raport" height="42" class="d-inline-block align-text-top">
         </a>
@@ -537,46 +535,48 @@
 <div class="container-fluid mt-4 app-main-container">
     <div class="row">
         
-        @if(Auth::user()->role !== 'guru')
-            <div class="col-lg-2 d-none d-lg-block">
-                <div class="sidebar-menu">
-                    @if(Auth::user()->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                            <i class="mdi mdi-home"></i>
-                            <span>{{ __('Dashboard') }}</span>
-                        </a>
-                        <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
-                            <i class="mdi mdi-account-tie"></i>
-                            <span>{{ __('Users (Guru)') }}</span>
-                        </a>
-                        <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
-                            <i class="mdi mdi-school"></i>
-                            <span>{{ __('Students') }}</span>
-                        </a>
-                        <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
-                            <i class="mdi mdi-book-open-variant"></i>
-                            <span>{{ __('Courses') }}</span>
-                        </a>
-                        
-                    @elseif(Auth::user()->role === 'student')
-                        <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
-                            <i class="mdi mdi-home"></i>
-                            <span>{{ __('Dashboard Nilai') }}</span>
-                        </a>
-                        <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
-                            <i class="mdi mdi-account"></i>
-                            <span>{{ __('Profil Saya') }}</span>
-                        </a>
-                    @endif
-                    <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
-                        <i class="mdi mdi-cog"></i>
-                        <span>{{ __('Web Settings') }}</span>
+        <div class="col-lg-2 d-none d-lg-block">
+            <div class="sidebar-menu">
+                @if(Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                        <i class="mdi mdi-home"></i>
+                        <span>{{ __('Dashboard') }}</span>
                     </a>
-                </div>
+                    <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
+                        <i class="mdi mdi-account-tie"></i>
+                        <span>{{ __('Users (Guru)') }}</span>
+                    </a>
+                    <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
+                        <i class="mdi mdi-school"></i>
+                        <span>{{ __('Students') }}</span>
+                    </a>
+                    <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
+                        <i class="mdi mdi-book-open-variant"></i>
+                        <span>{{ __('Courses') }}</span>
+                    </a>
+                @elseif(Auth::user()->role === 'guru')
+                    <a href="{{ route('guru.dashboard') }}" class="sidebar-link {{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">
+                        <i class="mdi mdi-home"></i>
+                        <span>{{ __('Dashboard') }}</span>
+                    </a>
+                @elseif(Auth::user()->role === 'student')
+                    <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
+                        <i class="mdi mdi-home"></i>
+                        <span>{{ __('Dashboard Nilai') }}</span>
+                    </a>
+                    <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
+                        <i class="mdi mdi-account"></i>
+                        <span>{{ __('Profil Saya') }}</span>
+                    </a>
+                @endif
+                <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
+                    <i class="mdi mdi-cog"></i>
+                    <span>{{ __('Web Settings') }}</span>
+                </a>
             </div>
-        @endif
+        </div>
 
-        <div class="{{ Auth::user()->role === 'guru' ? 'col-12' : 'col-lg-10 col-12' }}">
+        <div class="col-lg-10 col-12">
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
                     {{ session('success') }}
@@ -599,7 +599,6 @@
 </div>
 </div>
 
-@if(Auth::user()->role !== 'guru')
 <!-- Sidebar Offcanvas for Mobile -->
 <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel" style="width: 280px;">
     <div class="offcanvas-header border-bottom">
@@ -613,39 +612,42 @@
             @if(Auth::user()->role === 'admin')
                 <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <i class="mdi mdi-home"></i>
-                    <span>Dashboard</span>
+                    <span>{{ __('Dashboard') }}</span>
                 </a>
                 <a href="{{ route('admin.users') }}" class="sidebar-link {{ request()->routeIs('admin.users') ? 'active' : '' }}">
                     <i class="mdi mdi-account-tie"></i>
-                    <span>Users (Guru)</span>
+                    <span>{{ __('Users (Guru)') }}</span>
                 </a>
                 <a href="{{ route('admin.students') }}" class="sidebar-link {{ request()->routeIs('admin.students*') ? 'active' : '' }}">
                     <i class="mdi mdi-school"></i>
-                    <span>Students</span>
+                    <span>{{ __('Students') }}</span>
                 </a>
                 <a href="{{ route('admin.courses') }}" class="sidebar-link {{ request()->routeIs('admin.courses') ? 'active' : '' }}">
                     <i class="mdi mdi-book-open-variant"></i>
-                    <span>Courses</span>
+                    <span>{{ __('Courses') }}</span>
                 </a>
-                
+            @elseif(Auth::user()->role === 'guru')
+                <a href="{{ route('guru.dashboard') }}" class="sidebar-link {{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">
+                    <i class="mdi mdi-home"></i>
+                    <span>{{ __('Dashboard') }}</span>
+                </a>
             @elseif(Auth::user()->role === 'student')
                 <a href="{{ route('student.dashboard') }}" class="sidebar-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
                     <i class="mdi mdi-home"></i>
-                    <span>Dashboard Nilai</span>
+                    <span>{{ __('Dashboard Nilai') }}</span>
                 </a>
                 <a href="{{ route('student.profile') }}" class="sidebar-link {{ request()->routeIs('student.profile') ? 'active' : '' }}">
                     <i class="mdi mdi-account"></i>
-                    <span>Profil Saya</span>
+                    <span>{{ __('Profil Saya') }}</span>
                 </a>
             @endif
             <a href="{{ route('web.settings') }}" class="sidebar-link {{ request()->routeIs('web.settings') ? 'active' : '' }}">
                 <i class="mdi mdi-cog"></i>
-                <span>Web Settings</span>
+                <span>{{ __('Web Settings') }}</span>
             </a>
         </div>
     </div>
 </div>
-@endif
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
