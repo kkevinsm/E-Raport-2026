@@ -77,6 +77,15 @@
             color: #e6edf3 !important;
             border-color: rgba(255, 255, 255, 0.15) !important;
         }
+        .demo-box {
+            background-color: #f8f9fa;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+        }
+        [data-bs-theme="dark"] .demo-box {
+            background-color: #0d1117;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
     </style>
 </head>
 <body>
@@ -97,17 +106,17 @@
                     </div>
                 @endif
 
-                <form action="{{ route('login.post') }}" method="POST">
+                <form action="{{ route('login.post') }}" method="POST" id="loginForm">
                     @csrf
 
                     <div class="mb-3">
                         <label class="form-label fw-bold text-secondary small mb-1">NBM / NIS</label>
-                        <input type="text" name="username" class="form-control bg-light" placeholder="Masukkan NBM / NIS" required autofocus>
+                        <input type="text" name="username" id="usernameInput" class="form-control bg-light" placeholder="Masukkan NBM / NIS" required autofocus>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-secondary small mb-1">Password</label>
-                        <input type="password" name="password" class="form-control bg-light" placeholder="Masukkan Password" required>
+                        <input type="password" name="password" id="passwordInput" class="form-control bg-light" placeholder="Masukkan Password" required>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm py-2" style="background-color: #1b68cf; border-color: #1b68cf; border-radius: 10px;">
@@ -116,12 +125,44 @@
 
                 </form>
 
-                <div class="text-center mt-4">
+                <div class="demo-box p-3 mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-dark" style="font-size: 0.78rem;">Akun Demo Portfolio (1-Klik Login)</span>
+                        <span class="badge text-bg-primary rounded-pill" style="font-size: 0.65rem;">Demo</span>
+                    </div>
+                    <div class="d-grid gap-2" style="grid-template-columns: repeat(3, 1fr);">
+                        <button type="button" class="btn btn-sm btn-outline-primary fw-semibold demo-login-btn" data-user="demo.admin" data-pass="demo123" style="border-radius: 8px; font-size: 0.75rem;">
+                            Admin
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-success fw-semibold demo-login-btn" data-user="demo.guru" data-pass="demo123" style="border-radius: 8px; font-size: 0.75rem;">
+                            Guru
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold demo-login-btn" data-user="2026001" data-pass="demo123" style="border-radius: 8px; font-size: 0.75rem;">
+                            Siswa
+                        </button>
+                    </div>
+                    <div class="text-muted mt-2" style="font-size: 0.7rem; line-height: 1.4;">
+                        <div>Admin: <code>demo.admin</code> / <code>demo123</code></div>
+                        <div>Guru: <code>demo.guru</code> / <code>demo123</code> &bull; Siswa: <code>2026001</code> / <code>demo123</code></div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
                     <small class="text-muted" style="font-size: 0.75rem;">&copy; {{ date('Y') }} Sistem Informasi Akademik Sekolah</small>
                 </div>
 
             </div>
         </div>
     </div>
+
+    <script>
+        document.querySelectorAll('.demo-login-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.getElementById('usernameInput').value = btn.getAttribute('data-user');
+                document.getElementById('passwordInput').value = btn.getAttribute('data-pass');
+                document.getElementById('loginForm').submit();
+            });
+        });
+    </script>
 </body>
 </html>

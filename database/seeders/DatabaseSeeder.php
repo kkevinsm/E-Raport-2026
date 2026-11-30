@@ -36,5 +36,6 @@ class DatabaseSeeder extends Seeder
             Major::firstOrCreate(['name_major' => $majorName]);
         }
 
+        $this->call(PortfolioDemoSeeder::class);
     }
 }

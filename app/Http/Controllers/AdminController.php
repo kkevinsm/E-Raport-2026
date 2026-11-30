@@ -95,6 +95,9 @@ class AdminController extends Controller
         if (Auth::id() == $user->getKey()) {
             return back()->with('error', 'Anda tidak bisa menghapus akun Anda sendiri!');
         }
+        if ($user->isDemoAccount()) {
+            return back()->with('error', 'Akun demo portfolio tidak dapat dihapus!');
+        }
         
         $user->delete();
         return back()->with('success', 'Data Guru/Admin berhasil dihapus!');
@@ -346,6 +349,10 @@ class AdminController extends Controller
 
     public function destroyStudent(Student $student)
     {
+        if ($student->user && $student->user->isDemoAccount()) {
+            return back()->with('error', 'Akun siswa demo portfolio tidak dapat dihapus!');
+        }
+
         $student->user->delete();
         return back()->with('success', 'Data Siswa berhasil dihapus!');
     }
@@ -356,6 +363,10 @@ class AdminController extends Controller
 
     public function resetUserPassword(User $user)
     {
+        if ($user->isDemoAccount()) {
+            return back()->with('error', 'Password akun demo portfolio tidak dapat direset!');
+        }
+
         $user->update([
             'password' => Hash::make('123456') 
         ]);
@@ -365,6 +376,10 @@ class AdminController extends Controller
 
     public function resetStudentPassword(Student $student)
     {
+        if ($student->user && $student->user->isDemoAccount()) {
+            return back()->with('error', 'Password akun siswa demo portfolio tidak dapat direset!');
+        }
+
         $student->user->update([
             'password' => Hash::make('123456') 
         ]);

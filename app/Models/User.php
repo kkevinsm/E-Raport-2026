@@ -10,6 +10,17 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const DEMO_USERNAMES = [
+        'demo.admin',
+        'demo.guru',
+        '2026001',
+    ];
+
+    public function isDemoAccount(): bool
+    {
+        return in_array($this->username, self::DEMO_USERNAMES, true);
+    }
+
     /**
      * Kolom-kolom yang diizinkan untuk diisi secara massal (Mass Assignment)
      */

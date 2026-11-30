@@ -58,6 +58,12 @@ class AuthController extends Controller
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ]);
 
+        if ($user->isDemoAccount() && $request->filled('password')) {
+            return back()->withErrors([
+                'password' => 'Password akun demo portfolio tidak dapat diubah.',
+            ]);
+        }
+
         $user->name = $request->name;
 
         if ($request->filled('password')) {
