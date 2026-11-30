@@ -1,21 +1,12 @@
 # E-Raport 2026
 
-E-Raport 2026 is a full-stack academic report card and grading management web application built with **Laravel 13 (PHP 8.3)**, **PostgreSQL (Supabase)**, **Bootstrap 5.3**, and **Chart.js**, deployed serverlessly on **Vercel**.
+E-Raport 2026 is a full-stack **Student Information System (SIS)** and academic grading platform built with **Laravel 13 (PHP 8.3)**, **PostgreSQL (Supabase)**, **Bootstrap 5.3**, and **Chart.js**, deployed serverlessly on **Vercel**.
 
 ---
 
 ## Live Demo
 
-- **Production URL:** [https://e-raport-2026.vercel.app](https://e-raport-2026.vercel.app)
-- **Demo Accounts** *(available as 1-click login buttons on the login page)*:
-
-| Role | Username / NIS | Password | Dummy 2FA OTP |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `demo.admin` | `demo123` | `123456` |
-| **Teacher (Guru)** | `demo.guru` | `demo123` | `123456` |
-| **Student (Siswa)** | `2026001` | `demo123` | `123456` |
-
-*(Demo accounts are protected from password changes and deletion so the live showcase remains intact.)*
+- **Production URL:** [https://e-raport-2026.vercel.app](https://e-raport-2026.vercel.app) *(1-click portfolio demo login for Admin, Teacher, and Student roles is available directly on the login page)*
 
 ---
 
