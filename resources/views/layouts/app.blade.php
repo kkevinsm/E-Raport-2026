@@ -45,7 +45,7 @@
         border-radius: 16px !important; 
         overflow: hidden; 
         border: none !important;
-        box-shadow: 0 6px 26px rgba(27, 104, 207, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04) !important;
     }
     .card:has(.dropdown-menu.show) {
         overflow: visible !important;
@@ -55,7 +55,7 @@
         border-bottom: 1px solid #f0f0f0; 
     }
 
-    /* Subtle blue ambient glow behind cards on every menu page */
+    /* Ultra-subtle blue ambient glow behind all cards as page background */
     body {
         position: relative;
     }
@@ -65,9 +65,7 @@
         inset: 0;
         pointer-events: none;
         z-index: 0;
-        background:
-            radial-gradient(ellipse 60% 45% at 55% 15%, rgba(27, 104, 207, 0.065), transparent 70%),
-            radial-gradient(ellipse 45% 40% at 85% 80%, rgba(56, 139, 253, 0.045), transparent 70%);
+        background: radial-gradient(ellipse 75% 60% at 58% 35%, rgba(27, 104, 207, 0.035), transparent 72%);
     }
     .app-main-container {
         position: relative;
@@ -194,9 +192,7 @@
         color: #e6edf3;
     }
     [data-bs-theme="dark"] body::before {
-        background:
-            radial-gradient(ellipse 60% 45% at 55% 15%, rgba(56, 139, 253, 0.09), transparent 70%),
-            radial-gradient(ellipse 45% 40% at 85% 80%, rgba(27, 104, 207, 0.06), transparent 70%);
+        background: radial-gradient(ellipse 75% 60% at 58% 35%, rgba(56, 139, 253, 0.045), transparent 72%);
     }
     [data-bs-theme="dark"] .app-navbar {
         background-color: rgba(22, 27, 34, 0.85) !important;
@@ -219,7 +215,7 @@
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
     [data-bs-theme="dark"] .card {
-        box-shadow: 0 8px 30px rgba(56, 139, 253, 0.1) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
     }
     [data-bs-theme="dark"] .card-header,
     [data-bs-theme="dark"] .bg-white {
